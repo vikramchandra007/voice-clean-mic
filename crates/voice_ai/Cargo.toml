@@ -1,0 +1,12 @@
+[package]
+name = "voice_ai"
+version = "0.1.0"
+edition = "2021"
+description = "Pure-Rust Zero-Python AI Runtime Foundation for Voice (safetensors, safe pth reader, dynamic CUDA Driver API, HY-MT1.5-1.8B engine)"
+publish = false
+
+[dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tokenizers = { version = "0.21", default-features = false, features = ["fancy-regex"] }
+tract-onnx = "0.21.4"

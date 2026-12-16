@@ -1,0 +1,1 @@
+AudioMetaData = object

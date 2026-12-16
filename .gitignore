@@ -1,0 +1,78 @@
+# Rust build outputs
+/target/
+crates/*/target/
+**/*.rs.bk
+
+# Packaged release bundles & locally compiled native binaries
+# (voice_pqc.dll and voice_gpu.dll are built from crates/ and hashed by build.rs)
+/dist/
+*.exe
+*.dll
+*.pdb
+*.lib
+*.exp
+
+# Python virtual environments & caches
+.venv/
+venv/
+**/__pycache__/
+*.py[cod]
+*.pyo
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+
+# Personal voice recordings, test audio corpora & benchmark outputs
+/before-after-samples/
+/test-audio/
+translator/bench_outputs/
+*.wav
+*.mp3
+*.flac
+*.ogg
+*.m4a
+
+# Legacy Python translator directory (superseded by 100% pure-Rust in-process runtime)
+/translator/
+
+# Local machine-specific dev/benchmark scripts & personal research logs
+tools/ab_soak.sh
+/RESEARCH.md
+/TRANSLATION_RESEARCH.md
+
+# Large downloaded ML weights (fetched automatically from HuggingFace on first run)
+*.safetensors
+*.pt
+*.pth
+*.ckpt
+*.gguf
+*.onnx
+!assets/silero_vad.onnx
+*.tar.gz
+!models/DeepFilterNet3_onnx.tar.gz
+!models/DeepFilterNet3_ll_onnx.tar.gz
+
+# Secrets, keys, Post-Quantum voice vaults, logs & local runtime state
+.env
+.env.*
+*.vault
+*.pqenc
+*.pqenc.tmp
+*.key
+*.pem
+*.p12
+*.pfx
+settings.json
+slang_cache.json
+*.log
+voice_err.txt
+*.tmp
+*.bak
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/

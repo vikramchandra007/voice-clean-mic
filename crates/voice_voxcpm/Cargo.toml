@@ -1,0 +1,12 @@
+[package]
+name = "voice_voxcpm"
+version = "0.1.0"
+edition = "2021"
+description = "100% Pure-Rust Zero-Python VoxCPM2 48 kHz Voice Cloning Engine (AudioVAEV2 + MiniCPM4 + LocEnc + LocDiT CFM)"
+publish = false
+
+[dependencies]
+voice_ai = { path = "../voice_ai" }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tokenizers = { version = "0.21", default-features = false, features = ["fancy-regex"] }

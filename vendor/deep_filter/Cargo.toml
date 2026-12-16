@@ -1,0 +1,43 @@
+# Vendored subset of DeepFilterNet's libDF (https://github.com/Rikorose/DeepFilterNet, commit 7b14b895fe),
+# dual licensed MIT / Apache-2.0 (see LICENSE-MIT, LICENSE-APACHE). Only the real-time `tract` inference
+# path is kept; dataset/training/wasm code was removed. Model weights are loaded by the app from ../../models.
+[package]
+name = "deep_filter"
+version = "0.5.7-pre"
+authors = ["Hendrik Schröter"]
+edition = "2021"
+license = "MIT/Apache-2.0"
+publish = false
+
+[lib]
+name = "df"
+path = "src/lib.rs"
+
+[features]
+default = ["tract"]
+tract = []
+transforms = []
+logging = []
+dataset = []
+capi = []
+wasm = []
+wav-utils = []
+timings = []
+default-model = []
+default-model-ll = []
+
+[dependencies]
+rustfft = "6.1"
+realfft = "3.1"
+itertools = "0.12"
+num-complex = "0.4"
+log = { version = "0.4", features = ["std"] }
+anyhow = "1.0"
+ndarray = "0.15"
+rust-ini = "0.21"
+tract-core = "=0.21.4"
+tract-onnx = "=0.21.4"
+tract-pulse = "=0.21.4"
+tract-hir = "=0.21.4"
+flate2 = "1.0.24"
+tar = "0.4.38"
